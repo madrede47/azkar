@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أذكاري</title>
+<meta name="description" content="أذكار الصباح والمساء والنوم والخروج من المنزل، بعداد يعمل بدون إنترنت">
+<meta name="theme-color" content="#eef2f0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أذكاري">
+<link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-180.png">
+<link rel="stylesheet" href="style.css">
+<script>
+  // applied before first paint so the page never flashes the wrong theme
+  try { var t = localStorage.getItem('azkar.theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+<header class="bar">
+  <button id="back" class="icon-btn" type="button" aria-label="رجوع للأقسام" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <h1 id="title">أذكاري</h1>
+  <div class="tools">
+    <button id="smaller" class="icon-btn txt" type="button" aria-label="تصغير الخط">أ−</button>
+    <button id="bigger" class="icon-btn txt" type="button" aria-label="تكبير الخط">أ+</button>
+    <button id="theme" class="icon-btn" type="button" aria-label="تبديل الوضع الليلي">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+  <div id="progress" class="progress" role="progressbar" aria-label="التقدم في القسم" aria-valuemin="0" aria-valuemax="100" hidden><i></i></div>
+</header>
+<main id="view"></main>
+<p id="live" class="sr" role="status" aria-live="polite"></p>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

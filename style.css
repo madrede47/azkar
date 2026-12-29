@@ -1,0 +1,106 @@
+@font-face { font-family: Amiri; src: url(Amiri-Regular.ttf); font-display: block; }
+@font-face { font-family: "Amiri Quran"; src: url(AmiriQuran-Regular.ttf); font-display: block; }
+
+:root {
+  color-scheme: light;
+  --bg: #eef2f0; --card: #ffffff; --ink: #14302f; --muted: #536a68; --line: #d3dedb;
+  --sabah: #9a5b00; --masaa: #a03c55; --nawm: #43559f; --khuruj: #1f6f58;
+  --on-accent: #ffffff;
+  --size: 1.5rem;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d1a1c; --card: #15272a; --ink: #e6efec; --muted: #9db3b0; --line: #29403f;
+  --sabah: #eab255; --masaa: #ee93a8; --nawm: #a5b4f5; --khuruj: #72ccac;
+  --on-accent: #0d1a1c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0d1a1c; --card: #15272a; --ink: #e6efec; --muted: #9db3b0; --line: #29403f;
+    --sabah: #eab255; --masaa: #ee93a8; --nawm: #a5b4f5; --khuruj: #72ccac;
+    --on-accent: #0d1a1c;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 1rem/1.6 "Segoe UI", system-ui, -apple-system, "Noto Sans Arabic", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--accent, var(--khuruj)); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+
+[data-s="sabah"] { --accent: var(--sabah); }
+[data-s="masaa"] { --accent: var(--masaa); }
+[data-s="nawm"] { --accent: var(--nawm); }
+[data-s="khuruj"] { --accent: var(--khuruj); }
+
+/* top bar */
+.bar {
+  position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: .25rem;
+  padding: calc(.5rem + env(safe-area-inset-top)) max(1rem, calc((100vw - 42rem) / 2)) .5rem;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.bar h1 { flex: 1; min-width: 0; margin: 0; font-size: 1.15rem; font-weight: 700; }
+.tools { display: flex; }
+.icon-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; }
+.icon-btn:hover { background: var(--line); }
+.icon-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon-btn.txt { font-weight: 700; }
+.progress { position: absolute; inset: auto 0 -2px; height: 3px; }
+.progress i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s; }
+
+main { max-width: 42rem; margin: 0 auto; padding: 1.25rem 1rem calc(3rem + env(safe-area-inset-bottom)); }
+
+/* home */
+.sections { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.section {
+  width: 100%; display: flex; align-items: center; gap: 1rem; text-align: start; text-decoration: none; color: inherit;
+  padding: 1.1rem 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+}
+.section:hover { border-color: var(--accent); }
+.section .name { flex: 1; min-width: 0; }
+.section b { display: block; font: 1.6rem/1.5 Amiri, serif; }
+.section small { color: var(--muted); font-size: .9rem; }
+.ring { width: 58px; height: 58px; flex: none; }
+.ring circle { fill: none; stroke: var(--line); stroke-width: 5; }
+.ring .on { stroke: var(--accent); stroke-linecap: round; }
+.ring text { fill: var(--accent); font: 700 15px "Segoe UI", system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+.install { margin-top: 1.25rem; width: 100%; min-height: 48px; border-radius: 14px; font-weight: 700; background: var(--khuruj); color: var(--on-accent); }
+.hint { margin: 1.25rem 0 0; color: var(--muted); font-size: .9rem; }
+
+/* dhikr cards: the whole card is the tap target */
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px; margin-bottom: .9rem;
+  padding: 1rem 1.1rem .9rem; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation;
+  scroll-margin-top: calc(5rem + env(safe-area-inset-top));
+}
+.card h2 { margin: 0 0 .25rem; font-size: .95rem; font-weight: 700; color: var(--accent); }
+.dhikr { margin: 0; font: var(--size)/2 Amiri, serif; overflow-wrap: break-word; }
+.quran { margin: 0 0 .5rem; font: var(--size)/2.3 "Amiri Quran", Amiri, serif; }
+.basmala { text-align: center; font-size: calc(var(--size) * .85); margin: 0; }
+.note { margin: .4rem 0 0; color: var(--muted); font-size: .92rem; }
+.foot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: .7rem; }
+.foot .of { color: var(--muted); font-size: .9rem; }
+.count {
+  min-width: 76px; height: 76px; padding: 0 .6rem; border-radius: 38px; background: var(--accent); color: var(--on-accent);
+  font-size: 1.75rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; transition: transform .09s;
+}
+.card:active .count { transform: scale(.93); }
+.undo { justify-self: end; min-height: 44px; padding: 0 .75rem; border-radius: 12px; color: var(--muted); font-size: .9rem; }
+.undo:hover { background: var(--line); }
+.card.done { cursor: default; background: transparent; }
+.card.done .dhikr, .card.done .quran, .card.done h2 { opacity: .6; }
+.card.done .count { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+
+.end { text-align: center; padding: 1.5rem 0 0; }
+.end p { font: 1.6rem/1.7 Amiri, serif; margin: 0 0 .75rem; }
+.again { min-height: 48px; padding: 0 1.5rem; border: 2px solid var(--accent); border-radius: 14px; color: var(--accent); font-weight: 700; }
+
+@media (max-width: 22rem) { .bar { padding-inline: .5rem; } .bar h1 { font-size: 1rem; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

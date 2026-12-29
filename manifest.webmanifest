@@ -1,0 +1,24 @@
+{
+  "name": "أذكاري",
+  "short_name": "أذكاري",
+  "description": "أذكار الصباح والمساء والنوم والخروج من المنزل، بعداد يعمل بدون إنترنت",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#12383a",
+  "theme_color": "#12383a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "أذكار الصباح", "url": "./#sabah" },
+    { "name": "أذكار المساء", "url": "./#masaa" },
+    { "name": "أذكار النوم", "url": "./#nawm" },
+    { "name": "الخروج من المنزل", "url": "./#khuruj" }
+  ]
+}
