@@ -1,5 +1,5 @@
 // Change VERSION whenever any file changes, so installed copies pick up the update.
-const VERSION = 'azkar-4';
+const VERSION = 'azkar-5';
 const FILES = [
   './', 'index.html', 'style.css', 'data.js', 'app.js', 'manifest.webmanifest',
   'Amiri-Regular.ttf', 'AmiriQuran-Regular.ttf',

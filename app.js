@@ -23,8 +23,16 @@
   freshDay();
 
   const doneOf = (s, i) => Math.min((state.done[s.id] || {})[i] || 0, s.items[i].n);
-  const setDone = (s, i, v) => { (state.done[s.id] ||= {})[i] = v; save('azkar.state', state); };
-  const finished = s => s.items.filter((x, i) => doneOf(s, i) >= x.n).length;
+  const setDone = (s, i, v) => { (state.done[s.id] ||= {})[i] = v; (state.at ||= {})[s.id] = Date.now(); save('azkar.state', state); };
+  const required = s => s.items.filter(x => !x.opt).length;
+  const finished = s => s.items.filter((x, i) => !x.opt && doneOf(s, i) >= x.n).length;
+  // Sections said several times a day start over when the last tap was over an hour ago (i.e. an earlier prayer).
+  const dropStale = () => {
+    const old = DATA.filter(s => s.repeat && state.done[s.id] && Date.now() - ((state.at || {})[s.id] || 0) > 3600e3);
+    old.forEach(s => delete state.done[s.id]);
+    if (old.length) save('azkar.state', state);
+    return old.length > 0;
+  };
 
   /* ---------- home ---------- */
   let installEvent = null;
@@ -36,9 +44,9 @@
     $('back').hidden = $('progress').hidden = true;
     const C = 2 * Math.PI * 25;
     view.innerHTML = `<ul class="sections">${DATA.map(s => {
-      const f = finished(s), n = s.items.length, all = f === n;
+      const f = finished(s), n = required(s), all = f === n;
       return `<li><a class="section" data-s="${s.id}" href="#${s.id}">
-        <span class="name"><b>${s.name}</b><small>${all ? 'تمت اليوم' : f ? `${ar(f)} من ${ar(n)}` : n === 2 ? 'ذكران' : `${ar(n)} ذكرًا`}</small></span>
+        <span class="name"><b>${s.name}</b><small>${all ? (s.repeat ? 'تمت' : 'تمت اليوم') : f ? `${ar(f)} من ${ar(n)}` : n === 2 ? 'ذكران' : `${ar(n)} ذكرًا`}</small></span>
         <svg class="ring" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25"/>
         ${f ? `<circle class="on" cx="30" cy="30" r="25" stroke-dasharray="${C * f / n} ${C}" transform="rotate(-90 30 30)"/>` : ''}
         <text x="30" y="31">${all ? '✓' : ar(n - f)}</text></svg></a></li>`;
@@ -57,7 +65,7 @@
     : `<p class="dhikr">${x.t}</p>`) + (x.note ? `<p class="note">${x.note}</p>` : '');
 
   function section(s) {
-    if (s.id === 'khuruj' && finished(s) === s.items.length) state.done[s.id] = {}; // said on every exit, not once a day
+    if (s.repeat && finished(s) === required(s)) state.done[s.id] = {}; // opened again: next prayer or next exit
     document.body.dataset.s = s.id;
     document.title = $('title').textContent = s.name;
     $('back').hidden = $('progress').hidden = false;
@@ -79,7 +87,7 @@
   }
 
   function summary(s) {
-    const total = s.items.length, f = finished(s), pct = Math.round(100 * f / total);
+    const total = required(s), f = finished(s), pct = Math.round(100 * f / total);
     $('progress').firstElementChild.style.width = pct + '%';
     $('progress').setAttribute('aria-valuenow', pct);
     view.querySelector('.end').hidden = f < total;
@@ -120,6 +128,7 @@
   });
 
   function route() {
+    dropStale();
     current = DATA.find(s => '#' + s.id === location.hash) || null;
     if (!current) { home(); return window.scrollTo(0, 0); }
     section(current);
@@ -129,7 +138,7 @@
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   addEventListener('hashchange', route);
   $('back').onclick = () => { location.hash = ''; };
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && freshDay()) route(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && (freshDay() || dropStale())) route(); });
 
   let size = load('azkar.size', 1.5);
   const setSize = v => {
